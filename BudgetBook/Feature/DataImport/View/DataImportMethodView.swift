@@ -56,14 +56,26 @@ struct DataImportMethodView: View {
     
     @State private var isSelectedMethod: DataImportMethod?
     
-    @Binding var isShowSheet: Bool
-    
     var body: some View {
         VStack(spacing: 10) {
-            
             // 種別選択
             Text("追加方法を選択してください")
-                .fontWeight(.semibold)
+                .fontWeight(.bold)
+                .font(.system(size: 20))
+                .padding(15)
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .trailing) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .resizable()
+                            // TODO: グレーにしたい
+                            .foregroundStyle(.gray)
+                            .frame(width: 40, height: 40)
+                    }
+                }
+            
             ForEach(DataImportMethod.allCases) { method in
                 Button {
                     isSelectedMethod = method
@@ -72,18 +84,6 @@ struct DataImportMethodView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: 100)
                 .buttonStyle(MethodButtonStyle(isSelected: isSelectedMethod == method))
-            }
-            
-            // キャンセルボタン
-            Button {
-                withAnimation(.easeInOut(duration: 0.3)) {
-                    isShowSheet = false
-                }
-            } label: {
-                Text("キャンセル")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundStyle(.gray)
-                    .frame(maxWidth: .infinity, maxHeight: 50)
             }
         }
         // 内部の要素に余白を設ける
@@ -155,5 +155,5 @@ struct MethodButtonStyle: ButtonStyle {
 }
 
 #Preview {
-    DataImportMethodView(isShowSheet: .constant(true))
+    DataImportMethodView()
 }

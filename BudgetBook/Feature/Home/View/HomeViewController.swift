@@ -64,7 +64,7 @@ class HomeViewController: UIViewController {
         button.contentVerticalAlignment = .fill
         
         button.addAction(UIAction { _ in
-            let hosting = UIHostingController(rootView: ContentView(isShowSheet: true))
+            let hosting = UIHostingController(rootView: ContentView())
             hosting.view.backgroundColor = .clear
             hosting.modalPresentationStyle = .overFullScreen
             self.present(hosting, animated: true)

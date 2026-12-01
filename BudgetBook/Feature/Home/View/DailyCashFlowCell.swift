@@ -55,11 +55,12 @@ class DailyCashFlowCell: UITableViewCell {
     private func setupDateLabel() {
         // Date.formatStyleを使う
         dateLabel.text = "\(Date.now.formatted(.dateTime.month().day().weekday().locale(Locale(identifier: "ja_JP"))))"
+        dateLabel.font = .systemFont(ofSize: 18, weight: .light)
         contentView.addSubview(dateLabel)
         
         dateLabel.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            dateLabel.leadingAnchor.constraint(equalTo: titleLabel.trailingAnchor, constant: 10),
+            dateLabel.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             dateLabel.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor)
         ])
     }
@@ -85,9 +86,9 @@ class DailyCashFlowCell: UITableViewCell {
         incomeView.layer.cornerRadius = 8
         incomeView.distribution = .fill
         incomeView.isLayoutMarginsRelativeArrangement = true
-        incomeView.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 25,
+        incomeView.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 20,
                                                                       leading: 20,
-                                                                      bottom: 25,
+                                                                      bottom: 20,
                                                                       trailing: 20)
         
         contentView.addSubview(incomeView)
@@ -95,7 +96,7 @@ class DailyCashFlowCell: UITableViewCell {
         incomeView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             incomeView.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
-            incomeView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 5),
+            incomeView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 10),
             incomeView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 15),
             incomeView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -15)
         ])
@@ -154,9 +155,9 @@ class DailyCashFlowCell: UITableViewCell {
         expenseTitleView.layer.cornerRadius = 8
         expenseTitleView.distribution = .fill
         expenseTitleView.isLayoutMarginsRelativeArrangement = true
-        expenseTitleView.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 25,
+        expenseTitleView.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 20,
                                                                           leading: 20,
-                                                                          bottom: 25,
+                                                                          bottom: 20,
                                                                           trailing: 20)
     }
     

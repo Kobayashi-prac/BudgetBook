@@ -56,6 +56,8 @@ struct DataImportMethodView: View {
     
     @State private var isSelectedMethod: DataImportMethod?
     
+    @State private var isPresented: Bool = true
+    
     var body: some View {
         VStack(spacing: 10) {
             // 種別選択
@@ -91,11 +93,16 @@ struct DataImportMethodView: View {
         .navigationDestination(item: $isSelectedMethod) { method in
             switch method {
             case .manual:
-                ManualImportView()
+                ManualImportView(isPresented: $isPresented)
             case .picture:
                 PictureImportView()
             case .dataFile:
                 DataFileImportView()
+            }
+        }
+        .onChange(of: isPresented) {
+            if !isPresented {
+                dismiss()
             }
         }
     }

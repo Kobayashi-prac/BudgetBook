@@ -103,6 +103,7 @@ struct ManualImportView: View {
     
     @Environment(\.dismiss) var dismiss
     @State private var isSelectedCategory: TransactionCategory?
+    @Binding var isPresented: Bool
     @FocusState private var isFocused: Bool
     
     var body: some View {
@@ -136,6 +137,7 @@ struct ManualImportView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     isFocused = false
+                    isPresented = false
                 } label: {
                     Image(systemName: "xmark")
                 }
@@ -311,6 +313,6 @@ struct DetailView: View {
 
 #Preview {
     NavigationStack {
-        ManualImportView()
+        ManualImportView(isPresented: .constant(true))
     }
 }

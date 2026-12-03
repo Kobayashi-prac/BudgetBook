@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum DataImportMethod: CaseIterable, Identifiable {
+enum DataImportMethod: CaseIterable, Identifiable, Equatable {
     case manual
     case picture
     case dataFile
@@ -71,7 +71,7 @@ struct DataImportMethodView: View {
                         Image(systemName: "xmark.circle.fill")
                             .resizable()
                             // TODO: グレーにしたい
-                            .foregroundStyle(.gray)
+                            .foregroundStyle(Color(.systemGray3))
                             .frame(width: 40, height: 40)
                     }
                 }

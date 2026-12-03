@@ -134,7 +134,11 @@ struct ManualImportView: View {
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Text("保存")
+                Button {
+                    isFocused = false
+                } label: {
+                    Image(systemName: "xmark")
+                }
             }
         }
         .background(Color(.systemGroupedBackground))
@@ -155,7 +159,7 @@ struct TransactionTypeTab: View {
                     .font(.subheadline.bold())
                     .foregroundStyle(selection == index ? .white : .secondary)
                     .frame(maxWidth: .infinity)
-                // TODO: 高さかpaddingか
+                    // TODO: 高さかpaddingか
                     .padding(.vertical, 10)
                     .background {
                         if selection == index {
@@ -306,5 +310,7 @@ struct DetailView: View {
 }
 
 #Preview {
-    ManualImportView()
+    NavigationStack {
+        ManualImportView(isSelectedMethod: .constant(.manual))
+    }
 }

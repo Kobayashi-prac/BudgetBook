@@ -52,11 +52,9 @@ enum DataImportMethod: CaseIterable, Identifiable, Equatable {
 
 struct DataImportMethodView: View {
     
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismissFlow) private var dismissFlow
     
     @State private var isSelectedMethod: DataImportMethod?
-    
-    @State private var isPresented: Bool = true
     
     var body: some View {
         VStack(spacing: 10) {
@@ -68,7 +66,7 @@ struct DataImportMethodView: View {
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .trailing) {
                     Button {
-                        dismiss()
+                        dismissFlow()
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .resizable()
@@ -93,16 +91,11 @@ struct DataImportMethodView: View {
         .navigationDestination(item: $isSelectedMethod) { method in
             switch method {
             case .manual:
-                ManualImportView(isPresented: $isPresented)
+                ManualImportView()
             case .picture:
                 PictureImportView()
             case .dataFile:
                 DataFileImportView()
-            }
-        }
-        .onChange(of: isPresented) {
-            if !isPresented {
-                dismiss()
             }
         }
     }

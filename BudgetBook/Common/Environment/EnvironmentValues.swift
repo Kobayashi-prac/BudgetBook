@@ -13,6 +13,8 @@ extension EnvironmentValues {
         get { self[RootSizeKey.self] }
         set { self[RootSizeKey.self] = newValue }
     }
+    
+    @Entry var dismissFlow: () -> Void = {}
 }
 
 struct RootSizeKey: EnvironmentKey {

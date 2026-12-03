@@ -101,9 +101,9 @@ enum TransactionCategory: CaseIterable, Identifiable {
 
 struct ManualImportView: View {
     
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismissFlow) private var dismissFlow
     @State private var isSelectedCategory: TransactionCategory?
-    @Binding var isPresented: Bool
     @FocusState private var isFocused: Bool
     
     var body: some View {
@@ -123,6 +123,7 @@ struct ManualImportView: View {
             isFocused = false
             isSelectedCategory = nil
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle("取引を追加")
         .navigationBarBackButtonHidden(true)
         .toolbar {
@@ -137,13 +138,12 @@ struct ManualImportView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     isFocused = false
-                    isPresented = false
+                    dismissFlow()
                 } label: {
                     Image(systemName: "xmark")
                 }
             }
         }
-        .background(Color(.systemGroupedBackground))
     }
 }
 
@@ -313,6 +313,6 @@ struct DetailView: View {
 
 #Preview {
     NavigationStack {
-        ManualImportView(isPresented: .constant(true))
+        ManualImportView()
     }
 }

@@ -36,6 +36,9 @@ struct ContentView: View {
                 .containerBackground(.clear, for: .navigation)
             }
             .environment(\.rootSize, geo.size)
+            .environment(\.dismissFlow, {
+                dismiss()
+            })
         }
     }
 }

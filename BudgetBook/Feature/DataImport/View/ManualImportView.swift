@@ -311,6 +311,6 @@ struct DetailView: View {
 
 #Preview {
     NavigationStack {
-        ManualImportView(isSelectedMethod: .constant(.manual))
+        ManualImportView()
     }
 }

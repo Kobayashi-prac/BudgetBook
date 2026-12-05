@@ -144,6 +144,8 @@ struct ManualImportView: View {
                 }
             }
         }
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarBackground(Color(.white), for: .navigationBar)
     }
 }
 

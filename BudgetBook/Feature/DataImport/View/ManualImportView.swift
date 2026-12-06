@@ -146,6 +146,16 @@ struct ManualImportView: View {
         }
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbarBackground(Color(.white), for: .navigationBar)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button {
+                    isFocused = false
+                } label: {
+                    Text("完了")
+                }
+            }
+        }
     }
 }
 
@@ -192,6 +202,7 @@ struct TransactionTypeTab: View {
 
 struct amountImputView: View {
     
+    @Environment(\.rootSize) private var rootSize
     @State private var amount: Int?
     @FocusState var isFocused: Bool
     
@@ -200,18 +211,23 @@ struct amountImputView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16)
         
-        // TODO: .focused($isFocused)で下にズレる
-        // TODO: 横幅の制限
-        // TODO: 円の表示
-        TextField("0", value: $amount, format: .number)
-            .font(.system(size: 50, weight: .bold, design: .rounded))
-            .fixedSize()
-            .multilineTextAlignment(.center)
-            .focused($isFocused)
-            .keyboardType(.numberPad)
-            .onAppear {
-                isFocused = true
-            }
+        HStack(alignment: .bottom) {
+            TextField("0", value: $amount, format: .number)
+                .font(.system(size: 50, weight: .semibold))
+                .keyboardType(.numberPad)
+                .focused($isFocused)
+                .multilineTextAlignment(.trailing)
+                .minimumScaleFactor(0.5)
+                // TODO: 具体的な高さの指定について要検討
+                .frame(minHeight: 70)
+            Text("円")
+                .font(.system(size: 30, weight: .bold))
+                .padding(EdgeInsets(top: 0,
+                                    leading: 0,
+                                    bottom: 0,
+                                    trailing: 16))
+        }
+        .frame(maxWidth: rootSize.width, alignment: .trailing)
     }
 }
 
@@ -316,7 +332,10 @@ struct DetailView: View {
 }
 
 #Preview {
-    NavigationStack {
-        ManualImportView()
+    GeometryReader { geo in
+        NavigationStack {
+            ManualImportView()
+        }
+        .environment(\.rootSize, geo.size)
     }
 }

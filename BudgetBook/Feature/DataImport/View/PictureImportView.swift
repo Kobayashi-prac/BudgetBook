@@ -8,8 +8,11 @@
 import SwiftUI
 
 struct PictureImportView: View {
+    
+    @State private var text = ""
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        TextField("テスト", text: $text)
     }
 }
 

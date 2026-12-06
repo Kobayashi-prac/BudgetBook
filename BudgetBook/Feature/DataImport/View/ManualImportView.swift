@@ -109,7 +109,6 @@ struct ManualImportView: View {
     var body: some View {
         VStack {
             TransactionTypeTab()
-                .padding()
             
             amountImputView(isFocused: _isFocused)
             
@@ -125,6 +124,7 @@ struct ManualImportView: View {
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("取引を追加")
+        .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -161,14 +161,14 @@ struct TransactionTypeTab: View {
             ForEach(transactions.indices, id: \.self) { index in
                 Text(transactions[index].rawValue)
                     .font(.subheadline.bold())
-                    .foregroundStyle(selection == index ? .white : .secondary)
+                    .foregroundStyle(selection == index ? .black : .secondary)
                     .frame(maxWidth: .infinity)
-                    // TODO: 高さかpaddingか
                     .padding(.vertical, 10)
-                    .background {
+                    .overlay(alignment: .bottom) {
                         if selection == index {
-                            RoundedRectangle(cornerRadius: 10)
-                                .fill(.gray)
+                            Rectangle()
+                                .frame(height: 1)
+                                .foregroundStyle(.black)
                                 .matchedGeometryEffect(id: "selectType",
                                                        in: select)
                         }
@@ -181,11 +181,12 @@ struct TransactionTypeTab: View {
                     }
             }
         }
-        .padding(4)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color(.systemGray5))
-        )
+        .background(alignment: .bottom) {
+            Rectangle()
+                .frame(height: 1)
+                .foregroundStyle(Color(.systemGray5))
+        }
+        .padding(16)
     }
 }
 
@@ -196,7 +197,8 @@ struct amountImputView: View {
     
     var body: some View {
         Text("金額")
-            .opacity(0.5)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
         
         // TODO: .focused($isFocused)で下にズレる
         // TODO: 横幅の制限
@@ -222,8 +224,8 @@ struct CategoryView: View {
     var body: some View {
         VStack {
             Text("カテゴリ")
-                .padding(.horizontal, 16)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
             
             LazyVGrid(columns: columns) {
                 ForEach(TransactionCategory.allCases) { category in

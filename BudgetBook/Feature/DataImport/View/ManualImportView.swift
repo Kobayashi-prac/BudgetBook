@@ -99,27 +99,35 @@ enum TransactionCategory: CaseIterable, Identifiable {
     }
 }
 
+enum TextFieldType {
+    case amount
+    case memo
+}
+
 struct ManualImportView: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dismissFlow) private var dismissFlow
     @State private var isSelectedCategory: TransactionCategory?
-    @FocusState private var isFocused: Bool
+    @State private var isPresentEditSheet: Bool = false
+    @FocusState private var isFocused: TextFieldType?
     
     var body: some View {
-        VStack {
-            TransactionTypeTab()
-            
-            amountImputView(isFocused: _isFocused)
-            
-            CategoryView(isSelectedCategory: $isSelectedCategory)
-            
-            DetailView(isSelectedCategory: $isSelectedCategory)
-            
-            Spacer()
+        ScrollView {
+            VStack {
+                TransactionTypeTab()
+                
+                amountImputView(isFocused: $isFocused)
+                
+                CategoryView(isPresentEditSheet: $isPresentEditSheet,
+                             isSelectedCategory: $isSelectedCategory)
+                
+                DetailView(isFocused: $isFocused,
+                           isSelectedCategory: $isSelectedCategory)
+            }
         }
         .onTapGesture {
-            isFocused = false
+            isFocused = nil
             isSelectedCategory = nil
         }
         .background(Color(.systemGroupedBackground))
@@ -129,7 +137,7 @@ struct ManualImportView: View {
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
-                    isFocused = false
+                    isFocused = nil
                     dismiss()
                 } label: {
                     Image(systemName: "chevron.left")
@@ -137,7 +145,7 @@ struct ManualImportView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    isFocused = false
+                    isFocused = nil
                     dismissFlow()
                 } label: {
                     Image(systemName: "xmark")
@@ -150,11 +158,14 @@ struct ManualImportView: View {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button {
-                    isFocused = false
+                    isFocused = nil
                 } label: {
                     Text("完了")
                 }
             }
+        }
+        .sheet(isPresented: $isPresentEditSheet) {
+            EmptyView()
         }
     }
 }
@@ -204,7 +215,7 @@ struct amountImputView: View {
     
     @Environment(\.rootSize) private var rootSize
     @State private var amount: Int?
-    @FocusState var isFocused: Bool
+    @FocusState.Binding var isFocused: TextFieldType?
     
     var body: some View {
         Text("金額")
@@ -215,7 +226,7 @@ struct amountImputView: View {
             TextField("0", value: $amount, format: .number)
                 .font(.system(size: 50, weight: .semibold))
                 .keyboardType(.numberPad)
-                .focused($isFocused)
+                .focused($isFocused, equals: .amount)
                 .multilineTextAlignment(.trailing)
                 .minimumScaleFactor(0.5)
                 // TODO: 具体的な高さの指定について要検討
@@ -233,15 +244,33 @@ struct amountImputView: View {
 
 struct CategoryView: View {
     
+    @Binding var isPresentEditSheet: Bool
     @Binding var isSelectedCategory: TransactionCategory?
     
     var columns: [GridItem] = Array(repeating: .init(.flexible()), count: 4)
     
     var body: some View {
         VStack {
-            Text("カテゴリ")
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack {
+                Text("カテゴリ")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16)
+                Button {
+                    isPresentEditSheet = true
+                } label: {
+                    Label("編集", systemImage: "pencil")
+                        .padding(5)
+                        .padding(.horizontal, 5)
+                        .background(
+                            RoundedRectangle(cornerRadius: 30)
+                                .fill(Color(.systemGray5))
+                        )
+                        .contentShape(.rect)
+                }
+                .foregroundStyle(.primary)
                 .padding(.horizontal, 16)
+            }
+            .padding(.top, 6)
             
             LazyVGrid(columns: columns) {
                 ForEach(TransactionCategory.allCases) { category in
@@ -285,6 +314,8 @@ struct DetailView: View {
     
     @State private var subcategory: String = ""
     @State private var selectedDate: Date = Date()
+    @State private var memo: String = ""
+    @FocusState.Binding var isFocused: TextFieldType?
     
     @Binding var isSelectedCategory: TransactionCategory?
     
@@ -307,7 +338,7 @@ struct DetailView: View {
             }
             Divider()
             HStack {
-                row("creditcard", "お店・摘要")
+                row("creditcard", "タグ")
                 Spacer()
                 if let category = isSelectedCategory {
                     Menu {
@@ -323,6 +354,25 @@ struct DetailView: View {
                             .padding()
                     }
                 }
+            }
+            Divider()
+            VStack(spacing: 0) {
+                row("note.text", "メモ")
+                TextField("メモを入力", text: $memo, axis: .vertical)
+                    .focused($isFocused, equals: .memo)
+                    .textFieldStyle(.plain)
+                    .lineLimit(3...6)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color(.systemGray6))
+                            .stroke(.gray.opacity(0.4))
+                    )
+                    .padding(EdgeInsets(top: 0,
+                                        leading: 20,
+                                        bottom: 20,
+                                        trailing: 20))
             }
         }
         .background(Color(.secondarySystemGroupedBackground))

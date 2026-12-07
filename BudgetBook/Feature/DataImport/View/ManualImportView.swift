@@ -110,6 +110,7 @@ struct ManualImportView: View {
     @Environment(\.dismissFlow) private var dismissFlow
     @State private var isSelectedCategory: TransactionCategory?
     @State private var isPresentEditSheet: Bool = false
+    @State private var isContinuous: Bool = false
     @FocusState private var isFocused: TextFieldType?
     
     var body: some View {
@@ -124,6 +125,8 @@ struct ManualImportView: View {
                 
                 DetailView(isFocused: $isFocused,
                            isSelectedCategory: $isSelectedCategory)
+                
+                ButtonView(isContinuous: $isContinuous)
             }
         }
         .onTapGesture {
@@ -166,6 +169,9 @@ struct ManualImportView: View {
         }
         .sheet(isPresented: $isPresentEditSheet) {
             EmptyView()
+        }
+        .navigationDestination(isPresented: $isContinuous) {
+            ManualImportView()
         }
     }
 }
@@ -378,6 +384,42 @@ struct DetailView: View {
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 10))
         .padding(.horizontal)
+    }
+}
+
+struct ButtonView: View {
+    
+    @Environment(\.dismissFlow) private var dismissFlow
+    
+    @Binding var isContinuous: Bool
+    
+    var body: some View {
+        VStack(spacing: 10) {
+            Button {
+                isContinuous = true
+            } label: {
+                Text("続けて入力")
+                    .font(.system(size: 18, weight: .medium))
+                    .padding(.vertical, 17)
+                    .frame(maxWidth: .infinity)
+                    .background(Color(.systemGray4),
+                                in: RoundedRectangle(cornerRadius: 10))
+            }
+            .foregroundStyle(.primary)
+            
+            Button {
+                dismissFlow()
+            } label: {
+                Text("保存して終了")
+                    .font(.system(size: 18, weight: .medium))
+                    .padding(.vertical, 17)
+                    .frame(maxWidth: .infinity)
+                    .background(Color(.systemGray2),
+                                in: RoundedRectangle(cornerRadius: 10))
+            }
+            .foregroundStyle(.primary)
+        }
+        .padding()
     }
 }
 

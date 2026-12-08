@@ -27,7 +27,7 @@ class DailyCashFlowCell: UITableViewCell {
     }
     
     private func setupViews() {
-        self.backgroundColor = ColorResource.defaultBackgroundColor
+        self.backgroundColor = .systemGroupedBackground
         setupTitleLabel()
         setupDateLabel()
         setupIncomeView()

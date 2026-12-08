@@ -38,7 +38,7 @@ class HomeViewController: UIViewController {
     private func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self
-        tableView.backgroundColor = ColorResource.defaultBackgroundColor
+        tableView.backgroundColor = .systemGroupedBackground
         view.addSubview(tableView)
         tableView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([

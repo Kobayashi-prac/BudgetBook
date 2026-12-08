@@ -19,7 +19,7 @@ class MonthlyCashFlowCell: UITableViewCell {
     }
     
     private func setupViews() {
-        self.backgroundColor = ColorResource.defaultBackgroundColor
+        self.backgroundColor = .systemGroupedBackground
     }
     
 }
